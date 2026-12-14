@@ -31,13 +31,19 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;color
 @media(max-width:760px){nav{height:62px}.brand{font-size:0;gap:0}.links{gap:clamp(10px,3.5vw,24px);font-size:14px}main{display:block;padding:30px 0 65px}aside{display:grid;grid-template-columns:96px 1fr;text-align:left;column-gap:15px;margin-bottom:28px;position:relative}.portrait{width:96px;grid-row:1/5;margin:0}aside strong{font-size:16px}aside span,.contact{justify-content:flex-start;margin:0}.contact{margin-top:6px}main{gap:0}aside{display:contents}main{display:grid;grid-template-columns:96px 1fr;column-gap:15px;text-align:left}aside strong,aside span,.contact{text-align:left;font-size:14px}.school{text-align:left;color:var(--muted);font-size:14px}article{grid-row:5;grid-column:1/-1;margin-top:30px}.scene{display:block;grid-column:1/-1;grid-row:6;width:205px;margin:25px auto -45px}h1{font-size:34px}h1 small{margin-left:10px}.focus{font-size:17px}.focus em{padding:0}h2{font-size:22px}.row{display:block}time{display:block;margin-bottom:4px}.awards .row{display:grid;grid-template-columns:40px 1fr;gap:8px}.awards time{padding-top:2px}.links button{padding:4px}section+section{margin-top:34px}}
 @media(max-width:420px){.links{font-size:13px;gap:10px}.brand svg{width:25px}.focus{font-size:16px}.contact{gap:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.contact{position:relative}
+#email{font:inherit;font-weight:500;color:var(--green);padding:0;gap:7px}
+#email:hover{background:none;color:var(--ink)}
+#notice{position:absolute;bottom:100%;left:0;background:var(--ink);color:var(--paper);border-radius:6px;font-size:13px;white-space:nowrap}
+#notice:not(:empty){padding:3px 10px}
+@media(min-width:761px){.row:not(.awards .row){grid-template-columns:148px 1fr}}
 </style>
 <header><nav><a class="brand" href="#about"><svg width="34" height="36" viewBox="0 0 36 36" aria-hidden="true"><path fill="var(--stem)" d="M16 18Q4 19 2 7Q15 6 16 18"/><path fill="var(--green)" d="M17 16Q18 2 34 3Q31 17 17 16"/><path d="M16 31Q20 18 10 13M17 21Q18 15 26 9M8 31Q15 28 24 31" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round"/></svg>Ruidong Wang</a>
 <div class="links"><a href="#about">About</a><a href="#research">Research</a><a href="#education">Education</a><a href="#awards">Awards</a><button aria-label="Toggle dark mode" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="moon" d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/><g class="day"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g></svg></button></div></nav></header>
 <main id="about"><aside><img class="portrait" src="images/avatar.png" alt="Ruidong Wang">
 <strong>Incoming Ph.D. Student</strong><div class="school">Shanghai Jiao Tong University</div>
 <span><i><svg viewBox="0 0 24 24"><path d="M19 10q0 5-7 12Q5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></svg></i>Shanghai, China</span>
-<div class="contact"><a href="mailto:reidddwong@gmail.com"><i><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg></i>Email</a><a href="https://github.com/reidddwong"><i><svg viewBox="0 0 24 24"><path d="M9 22v-4c-4 1-4-2-6-2m6 2q0-1 1-2C2 15 3 9 5 7Q4 5 5 3L9 5q3-1 6 0l4-2q1 2 0 4c2 2 3 8-5 9q1 1 1 3v3"/></svg></i>GitHub</a></div>
+<div class="contact"><button type="button" id="email" data-address="reidddwong@gmail.com" title="Copy email address" aria-label="Copy email address"><i><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg></i>Email</button><output id="notice" role="status"></output><a href="https://github.com/reidddwong"><i><svg viewBox="0 0 24 24"><path d="M9 22v-4c-4 1-4-2-6-2m6 2q0-1 1-2C2 15 3 9 5 7Q4 5 5 3L9 5q3-1 6 0l4-2q1 2 0 4c2 2 3 8-5 9q1 1 1 3v3"/></svg></i>GitHub</a></div>
 <svg class="scene" viewBox="0 0 300 220" aria-hidden="true">
 <defs>
 <path id="tree" d="M0 0-2-27-17-26-8-40-14-39-6-51-11-50-4-63-7-61 0-85 8-60 4-62 12-48 7-49 16-36 9-38 19-24 2-27 2 0Z"/>
@@ -62,15 +68,15 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;color
 <article>
 <section><h1>Ruidong Wang<small lang="zh">王睿东</small></h1>
 <div class="focus">LLM Infrastructure <em>·</em> Machine Learning Systems</div>
-<p>Hi, I’m Ruidong. I’ll join Shanghai Jiao Tong University (SJTU) in September 2027 as a Ph.D. student in the School of Electronic Information and Electrical Engineering, advised by <a href="https://scholar.google.com/citations?hl=en&amp;user=n_N-PJkAAAAJ">Prof. Lei He</a> (IEEE Fellow).</p>
+<p>Hi, I’m Ruidong. I’ll join Shanghai Jiao Tong University (SJTU) in 2027.09 as a Ph.D. student in the School of Electronic Information and Electrical Engineering, advised by <a href="https://scholar.google.com/citations?hl=en&amp;user=n_N-PJkAAAAJ">Prof. Lei He</a> (IEEE Fellow).</p>
 <p>I’m currently pursuing a B.Eng. in Electronic Science and Technology at Huazhong University of Science and Technology (HUST).</p></section>
 <section><h2><svg viewBox="0 0 24 24"><path d="M4 17q2-3 2-8a6 6 0 0 1 12 0q0 5 2 8ZM10 20q2 3 4 0M12 3V1"/></svg>News</h2>
-<div class="row"><time>Sep 2026</time><div>I was admitted to the direct Ph.D. program at <b>Shanghai Jiao Tong University</b>.</div></div></section>
+<div class="row"><time>2026.09</time><div>I was admitted to the direct Ph.D. program at <b>Shanghai Jiao Tong University</b>.</div></div></section>
 <section id="research"><h2><svg viewBox="0 0 24 24"><path d="M9 3h6m-5 0v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M7 15q2-2 5 0t5 0"/></svg>Research Experience</h2>
-<div class="row"><time>Mar – Aug 2026</time><div><b>Research Intern</b><br>Institute of Computing Technology, Chinese Academy of Sciences<span>QimengFlow (“Qi Meng 3”) project with <a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=fXeoWugAAAAJ">Prof. Yunji Chen</a>’s team</span></div></div></section>
+<div class="row"><time>2026.03 – 08</time><div><b>Research Intern</b><br>Institute of Computing Technology, Chinese Academy of Sciences<span>QimengFlow (“Qi Meng 3”) project with <a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=fXeoWugAAAAJ">Prof. Yunji Chen</a>’s team</span></div></div></section>
 <section id="education"><h2><svg viewBox="0 0 24 24"><path d="m1 9 11-5 11 5-11 5Z M5 11v6q7 5 14 0v-6m3-1v6"/></svg>Education</h2>
-<div class="row"><time>Sep 2027</time><div><b>Shanghai Jiao Tong University</b><span>Incoming Ph.D. student · School of Electronic Information and Electrical Engineering</span></div></div>
-<div class="row"><time>2023 – 2027</time><div><b>Huazhong University of Science and Technology</b><span>B.Eng. in Electronic Science and Technology · Expected Jun 2027</span></div></div></section>
+<div class="row"><time>2027.09</time><div><b>Shanghai Jiao Tong University</b><span>Incoming Ph.D. student · School of Electronic Information and Electrical Engineering</span></div></div>
+<div class="row"><time>2023.09 – 2027.06</time><div><b>Huazhong University of Science and Technology</b><span>B.Eng. in Electronic Science and Technology · Expected graduation: 2027.06</span></div></div></section>
 <section class="awards" id="awards"><h2><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="7"/><path d="m7 14-2 8 7-4 7 4-2-8M9 9l2 2 4-4"/></svg>Honors &amp; Awards</h2>
 <div class="row"><time>2025</time><div><b>National Third Prize</b> · National FPGA Innovation Design Competition</div></div>
 <div class="row"><time>2025</time><div><b>Second Prize (Hubei)</b> · Blue Bridge Cup National Software and Information Technology Competition (MCU)</div></div>
@@ -80,10 +86,23 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;color
 </article></main>
 <footer><span>© 2026 Ruidong Wang</span><a class="cat" href="#about" aria-label="Back to top"><svg width="90" height="43" viewBox="0 0 90 43"><path fill="#151c19" d="M10 42Q-2 36 5 16L14 23Q20 21 25 22L32 14 34 23C44 3 75 8 75 34Q92 32 84 24Q81 18 87 22Q98 39 75 42Z"/><path stroke="#f9edcc" fill="none" stroke-width="1.6" d="M10 32q3 3 6 0m4 0q3 3 6 0"/></svg></a><a href="#about">Back to top ↑</a></footer>
 <script>
-const root=document.documentElement,button=document.querySelector('button')
+const root=document.documentElement,button=document.querySelector('nav button')
 function theme(dark){root.classList.toggle('dark',dark);button.setAttribute('aria-pressed',dark)}
 try{theme(localStorage.getItem('rd-theme')==='dark')}catch{}
 button.onclick=()=>{theme(!root.classList.contains('dark'));try{localStorage.setItem('rd-theme',root.classList.contains('dark')?'dark':'light')}catch{}}
+const email=document.getElementById('email'),notice=document.getElementById('notice')
+let resetNotice
+email.onclick=async()=>{
+  clearTimeout(resetNotice)
+  notice.textContent=''
+  try{
+    await navigator.clipboard.writeText(email.dataset.address)
+    notice.textContent='Email copied!'
+    resetNotice=setTimeout(()=>notice.textContent='',1800)
+  }catch{
+    window.prompt('Copy email address:',email.dataset.address)
+  }
+}
 const links=[...document.querySelectorAll('.links a')]
 function update(){let active=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<=135).pop()||links[0]
 if(scrollY+innerHeight>=root.scrollHeight-2)active=links.find(a=>a.hash===location.hash&&document.querySelector(a.hash).getBoundingClientRect().top>=0)||links.at(-1)
