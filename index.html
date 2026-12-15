@@ -10,7 +10,7 @@
     <meta property="og:url" content="https://reidddwong.github.io/">
     <meta property="og:description" content="LLM Infra / ML System.">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2325322c' d='M3 2L11 9H21L29 2V21Q29 31 16 31T3 21Z'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="images/avatar.png">
 <style>
 :root{--paper:#faf9f4;--ink:#25332e;--text:#37453f;--green:#35694f;--muted:#627268;--line:#dfe5da;--wash:#e8efe4;--stem:#699372;--sun:#efbe63;--hill:#dce7d5;--mid:#a7c4a2;--pine:#55836b;--front:#86ae78}
 html.dark{color-scheme:dark;--paper:#17251f;--ink:#edf3ea;--text:#d1dfd5;--green:#a2d9b2;--muted:#abc0b1;--line:#33483c;--wash:#273e33;--stem:#92bd96;--sun:#ffe7a6;--hill:#304c44;--mid:#466b5c;--pine:#245045;--front:#63866a}
@@ -55,6 +55,18 @@ body{isolation:isolate}
 #mist svg{transform-origin:top right}
 #mist:before{content:'';position:absolute;inset:0;background:var(--paper);opacity:calc(1 - var(--light,1))}
 @media(max-width:760px){#mist canvas{mask-image:linear-gradient(90deg,#0008,transparent 11%,transparent 89%,#0008),linear-gradient(transparent 69%,#0003)}}
+@media(max-width:560px){
+  nav{height:92px;width:94%;display:grid;grid-template-columns:1fr auto auto;grid-template-rows:48px 44px}
+  .brand{font-size:17px;gap:6px;justify-self:start}
+  .brand svg{width:25px}
+  .links{display:contents;font-size:clamp(12px,3.5vw,14px)}
+  .links button{grid-row:1;justify-self:end;padding:8px}
+  .links button:first-of-type{grid-column:2}
+  #compare{grid-column:3}
+  .links .sections{grid-column:1/-1;grid-row:2;display:flex;justify-content:space-between;align-items:center}
+  #mist svg{top:92px}
+}
+@media(min-width:561px){.sections{display:contents}}
 </style>
 <div id="mist" aria-hidden="true"><canvas></canvas><canvas></canvas><canvas></canvas>
 <svg viewBox="0 0 340 240" fill="currentColor">
@@ -64,7 +76,7 @@ body{isolation:isolate}
 <path stroke-width="1.6" d="M275 36Q240 78 221 132M243 50Q195 43 139 49M180 68Q157 91 151 117M320 15Q306 73 278 101M131 85L82 84"/>
 </g>
 <g id="foliage"></g></svg></div><header><nav><a class="brand" href="#about"><svg width="34" height="36" viewBox="0 0 36 36" aria-hidden="true"><path fill="var(--stem)" d="M16 18Q4 19 2 7Q15 6 16 18"/><path fill="var(--green)" d="M17 16Q18 2 34 3Q31 17 17 16"/><path d="M16 31Q20 18 10 13M17 21Q18 15 26 9M8 31Q15 28 24 31" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round"/></svg>Ruidong Wang</a>
-<div class="links"><a href="#about">About</a><a href="#research">Research</a><a href="#education">Education</a><a href="#awards">Awards</a><button aria-label="Toggle dark mode" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="moon" d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/><g class="day"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g></svg></button><button id="compare" type="button" title="B 切换背景 · P 对比静态与滚动视差" aria-label="山林背景" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M2 19 9 7l4 7 3-5 6 10Z M13 14l-2 3"/><circle cx="15" cy="5" r="2"/></svg></button></div></nav></header>
+<div class="links"><div class="sections"><a href="#about">About</a><a href="#publications">Publications</a><a href="#research">Research</a><a href="#education">Education</a><a href="#awards">Awards</a></div><button aria-label="Toggle dark mode" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="moon" d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/><g class="day"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g></svg></button><button id="compare" type="button" title="B 切换背景 · P 对比静态与滚动视差" aria-label="山林背景" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M2 19 9 7l4 7 3-5 6 10Z M13 14l-2 3"/><circle cx="15" cy="5" r="2"/></svg></button></div></nav></header>
 <main id="about"><aside><img class="portrait" src="images/avatar.png" alt="Ruidong Wang">
 <strong>Incoming Ph.D. Student</strong><div class="school">Shanghai Jiao Tong University</div>
 <span><i><svg viewBox="0 0 24 24"><path d="M19 10q0 5-7 12Q5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></svg></i>Shanghai, China</span>
