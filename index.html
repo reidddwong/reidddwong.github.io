@@ -37,9 +37,31 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;color
 #notice{position:absolute;bottom:100%;left:0;background:var(--ink);color:var(--paper);border-radius:6px;font-size:13px;white-space:nowrap}
 #notice:not(:empty){padding:3px 10px}
 @media(min-width:761px){.row:not(.awards .row){grid-template-columns:148px 1fr}}
+
+body{isolation:isolate}
+#mist{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden;background:radial-gradient(ellipse 40% 45% at 93% 13%,#f6dfa857,transparent),radial-gradient(ellipse 32% 65% at 0% 35%,#c2dcca55,transparent);color:#497e69;transition:opacity .35s}
+.dark #mist{color:#88c7af;background:radial-gradient(ellipse 36% 46% at 95% 12%,#d9c78818,transparent),radial-gradient(ellipse 32% 65% at 0% 35%,#4d959523,transparent)}
+#mist canvas{width:100%;height:100%;position:absolute;inset:0;mask-image:linear-gradient(to right,black,rgba(0,0,0,.38) max(6%,50% - 525px),transparent max(27%,50% - 190px),transparent min(92%,50% + 530px),black 100%)}
+#mist svg{position:absolute;right:0;top:78px;width:clamp(170px,19vw,320px);opacity:.29;mask-image:linear-gradient(105deg,transparent 16%,black 93%)}
+.dark #mist svg{opacity:.21}
+.plain #mist{opacity:0}
+#compare{color:var(--green);margin-left:-22px}
+#compare[aria-pressed=false]{color:var(--muted);opacity:.55}
+#compare svg{width:21px;height:21px}
+@media(max-width:920px){#compare{margin-left:-12px}}
+@media(max-width:760px){#compare{margin:0}#mist svg{top:62px;width:24vw;opacity:.24}#mist canvas{mask-image:linear-gradient(90deg,#0007,transparent 9%,transparent 91%,#0007),linear-gradient(transparent 87%,#0003)}}
+@media(max-width:370px){.links{gap:7px}.links button{padding:2px}.brand svg{width:20px}}
+@media print{#compare,#mist{display:none}}
 </style>
-<header><nav><a class="brand" href="#about"><svg width="34" height="36" viewBox="0 0 36 36" aria-hidden="true"><path fill="var(--stem)" d="M16 18Q4 19 2 7Q15 6 16 18"/><path fill="var(--green)" d="M17 16Q18 2 34 3Q31 17 17 16"/><path d="M16 31Q20 18 10 13M17 21Q18 15 26 9M8 31Q15 28 24 31" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round"/></svg>Ruidong Wang</a>
-<div class="links"><a href="#about">About</a><a href="#research">Research</a><a href="#education">Education</a><a href="#awards">Awards</a><button aria-label="Toggle dark mode" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="moon" d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/><g class="day"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g></svg></button></div></nav></header>
+<div id="mist" aria-hidden="true"><canvas></canvas>
+<svg viewBox="0 0 340 240" fill="currentColor">
+<defs><path id="blade" d="M0 0Q10 -12 40 1Q16 12 0 0"/></defs>
+<g fill="none" stroke="currentColor" stroke-linecap="round">
+<path stroke-width="3" d="M348 -5Q277 50 183 67Q138 74 81 116"/>
+<path stroke-width="1.6" d="M275 36Q240 78 221 132M243 50Q195 43 139 49M180 68Q157 91 151 117M320 15Q306 73 278 101M131 85L82 84"/>
+</g>
+<g id="foliage"></g></svg></div><header><nav><a class="brand" href="#about"><svg width="34" height="36" viewBox="0 0 36 36" aria-hidden="true"><path fill="var(--stem)" d="M16 18Q4 19 2 7Q15 6 16 18"/><path fill="var(--green)" d="M17 16Q18 2 34 3Q31 17 17 16"/><path d="M16 31Q20 18 10 13M17 21Q18 15 26 9M8 31Q15 28 24 31" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round"/></svg>Ruidong Wang</a>
+<div class="links"><a href="#about">About</a><a href="#research">Research</a><a href="#education">Education</a><a href="#awards">Awards</a><button aria-label="Toggle dark mode" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="moon" d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/><g class="day"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g></svg></button><button id="compare" type="button" title="切换山林与原版背景 (B)" aria-label="山林背景" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M2 19 9 7l4 7 3-5 6 10Z M13 14l-2 3"/><circle cx="15" cy="5" r="2"/></svg></button></div></nav></header>
 <main id="about"><aside><img class="portrait" src="images/avatar.png" alt="Ruidong Wang">
 <strong>Incoming Ph.D. Student</strong><div class="school">Shanghai Jiao Tong University</div>
 <span><i><svg viewBox="0 0 24 24"><path d="M19 10q0 5-7 12Q5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></svg></i>Shanghai, China</span>
@@ -108,5 +130,49 @@ function update(){let active=links.filter(a=>document.querySelector(a.hash).getB
 if(scrollY+innerHeight>=root.scrollHeight-2)active=links.find(a=>a.hash===location.hash&&document.querySelector(a.hash).getBoundingClientRect().top>=0)||links.at(-1)
 links.forEach(a=>a.classList.toggle('active',a===active))}
 addEventListener('hashchange',update);addEventListener('scroll',update);update()
+
+const compare=document.getElementById('compare')
+compare.onclick=()=>compare.setAttribute('aria-pressed',!root.classList.toggle('plain'))
+document.addEventListener('keydown',e=>{if(!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.key.toLowerCase()==='b')compare.click()})
+let seed=234
+function rand(){seed=seed*16807%2147483647;return seed/2147483647}
+for(const [x,y,angle] of [[317,19,76],[308,23,166],[298,24,123],[283,32,201],[262,41,163],[249,49,90],[236,53,153],[230,49,214],[205,48,205],[180,46,148],[150,48,185],[139,49,154],[182,67,147],[160,75,178],[126,86,152],[105,85,207],[84,84,164],[100,103,103],[81,116,155],[155,103,133],[151,117,84],[170,82,60],[250,71,155],[244,81,72],[233,103,144],[221,132,115],[226,118,65],[304,64,53],[294,82,119],[278,101,95],[276,104,150],[197,162,133],[118,180,35]]){
+const leaf=document.createElementNS('http://www.w3.org/2000/svg','use')
+leaf.setAttribute('href','#blade');leaf.setAttribute('transform','translate('+x+' '+y+') rotate('+angle+') scale('+(.55+rand()*.72)+')');leaf.setAttribute('opacity',.4+.6*rand());document.getElementById('foliage').append(leaf)}
+function landscape(){
+seed=778
+const canvas=document.querySelector('#mist canvas'),ctx=canvas.getContext('2d'),w=innerWidth,h=innerHeight,d=Math.min(2,devicePixelRatio)
+canvas.width=w*d;canvas.height=h*d;ctx.scale(d,d)
+const color=root.classList.contains('dark')?'#88c7af':'#497e69'
+for(let side=0;side<2;side++){
+ctx.save()
+if(side){ctx.translate(w,0);ctx.scale(-1,1)}
+const end=Math.max(w*.31,w/2-150)
+for(let i=0;i<5;i++){
+const trees=[];ctx.beginPath();ctx.moveTo(0,h)
+let jitter=0,next=0
+for(let x=0;x<=end;x+=1){
+jitter=.97*jitter+rand()*1.6-.8
+const t=x/end,y=h*(.49+.115*i+.38*t+.04*Math.sin(t*11+i*4+side*3)+.016*Math.cos(t*25+i)+side*.06)+jitter
+ctx.lineTo(x,y)
+if(i>0&&x>=next){
+const size=(i===1?6:i===2?18:i===3?53:106)*(.32+rand()*.85)*Math.min(h/900,1.35)
+next=x+size*(.16+rand()*.29)
+trees.push([x,y,size]);
+}}
+ctx.lineTo(end,h);ctx.closePath()
+for(const [x,y,size] of trees){ctx.moveTo(x,y-size)
+for(let j=1;j<=12;j++){
+let a=size*j/12,b=a*(.12+rand()*.15)
+ctx.lineTo(x+b,y-size+a);ctx.lineTo(x+b*.28,y-size+a*.87)}
+ctx.lineTo(x,y+size*.08)
+for(let j=12;j>=1;j--){const a=size*j/12,b=a*(.11+rand()*.13);ctx.lineTo(x-b,y-size+a);ctx.lineTo(x-b*.26,y-size+a*.84)}
+ctx.closePath()}
+const grad=ctx.createLinearGradient(0,h*(.48+.115*i),0,h*(.81+.115*i))
+grad.addColorStop(0,color);grad.addColorStop(1,'transparent');ctx.fillStyle=grad;ctx.globalAlpha=[.1,.14,.22,.29,.37][i];ctx.fill()
+}
+ctx.restore()
+}}
+landscape();window.addEventListener('resize',landscape);button.addEventListener('click',landscape)
 </script>
 </html>
